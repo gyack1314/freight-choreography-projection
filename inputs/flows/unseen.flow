@@ -1,0 +1,5 @@
+roles client, desk, depot
+choice desk {
+  branch ready { desk -> depot go(ticket); client -> depot accept(ticket) }
+  branch repair { desk -> depot wait(ticket); depot -> client repair(ticket) }
+}

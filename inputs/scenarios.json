@@ -1,0 +1,143 @@
+{
+  "queue_limit": {
+    "client": 2,
+    "desk": 2,
+    "depot": 2
+  },
+  "editions": {
+    "first": "intake@1",
+    "second": "intake@2"
+  },
+  "normal": [
+    [
+      1,
+      "offer",
+      "T4",
+      1,
+      "intake",
+      1
+    ],
+    [
+      2,
+      "ready",
+      "T4",
+      1,
+      "intake",
+      2
+    ],
+    [
+      3,
+      "direct_pass",
+      "T4",
+      1,
+      "intake",
+      3
+    ],
+    [
+      4,
+      "ack",
+      "T4",
+      1,
+      "label",
+      4
+    ],
+    [
+      4,
+      "ack",
+      "T4",
+      1,
+      "slot",
+      5
+    ],
+    [
+      5,
+      "printed",
+      "T4",
+      1,
+      "label",
+      6
+    ],
+    [
+      6,
+      "confirmed",
+      "T4",
+      1,
+      "slot",
+      7
+    ]
+  ],
+  "recovery": [
+    [
+      8,
+      "drop",
+      "T4",
+      1,
+      "slot",
+      8
+    ],
+    [
+      9,
+      "open",
+      "T4",
+      2,
+      "intake",
+      1
+    ],
+    [
+      10,
+      "retry",
+      "T4",
+      1,
+      "slot",
+      7
+    ],
+    [
+      11,
+      "open",
+      "T5",
+      1,
+      "intake",
+      1
+    ],
+    [
+      12,
+      "late",
+      "T4",
+      1,
+      "slot",
+      5
+    ],
+    [
+      13,
+      "resume",
+      "T4",
+      2,
+      "slot",
+      9
+    ]
+  ],
+  "pressure": {
+    "role": "depot",
+    "held": [
+      [
+        "T4",
+        "label",
+        4
+      ],
+      [
+        "T4",
+        "label",
+        8
+      ],
+      [
+        "T5",
+        "slot",
+        9
+      ]
+    ]
+  },
+  "source_for": {
+    "intake@1": "flows/intake.flow",
+    "intake@2": "flows/revised.flow"
+  }
+}

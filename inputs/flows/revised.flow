@@ -1,0 +1,19 @@
+roles client, desk, depot
+repeat ticket(epoch) {
+  client -> desk offer(ticket, manifest)
+  choice desk {
+    branch review {
+      desk -> client needs(ticket, proof_kind)
+      client -> desk proof(ticket, proof_kind)
+      desk -> depot review_pass(ticket)
+    }
+    branch direct {
+      desk -> client ready(ticket, intake_revision)
+      desk -> depot direct_pass(ticket)
+    }
+  }
+  parallel {
+    stream slot { depot -> desk ack(ticket, bay); desk -> client confirmed(ticket, bay) }
+    stream label { client -> depot ack(ticket, label); depot -> client printed(ticket) }
+  }
+}
